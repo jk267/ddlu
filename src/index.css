@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Gambarino';
+  src: url('/fonts/gambarino-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: 'Gambarino', 'Times New Roman', serif;
+  --font-sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-ink: #0f0f0f;
+  --color-ink-muted: #0f0f0fb3;
+  --color-ink-line: #0f0f0f26;
+  --color-paper: #fcfaf8;
+  --color-sand: #ece8df;
+
+  /* Fluid type scale, tuned against a 1440px wide viewport. */
+  --text-display: clamp(3.25rem, 7.25vw, 6.5rem); /* 104px */
+  --text-statement: clamp(2.25rem, 6.46vw, 5.8125rem); /* 93px */
+  --text-contact: clamp(1.75rem, 2.8vw, 2.5rem); /* 40px */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@utility page-x {
+  padding-inline: 12px;
+}
+
+/* Uppercase sans used for nav, labels and body copy throughout. */
+@utility caps {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+@utility serif-tight {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -8%); }
+  60% { transform: translate(-8%, -2%); }
+  80% { transform: translate(6%, 8%); }
+  100% { transform: translate(0, 0); }
+}
