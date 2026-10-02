@@ -76,10 +76,11 @@ Before going live, also add a PNG/JPG social share image (`og:image` in `index.h
 
 ## Deploying to GitHub Pages
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `dist/`.
+The site is served straight from the `docs/` folder on `main`, with no GitHub Actions involved.
 
-1. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions** (one-time).
-2. The site is served at `https://<user>.github.io/<repo>/`. The workflow sets `BASE_PATH` to `/<repo>/` automatically; for a custom domain or a `<user>.github.io` repo, set `BASE_PATH: /` in the workflow.
+1. In the repo, go to **Settings → Pages**, set **Source** to **Deploy from a branch**, then **Branch: `main`**, **Folder: `/docs`** (one-time).
+2. After any change, run `npm run build:docs`, then commit and push `main` (including `docs/`). Pages republishes within a minute or two.
 
-Notes: the build copies `index.html` to `404.html` so deep links like `/projects/…` work on Pages, and it injects a strict Content-Security-Policy `<meta>` tag (Pages can't send headers). Reference files in `public/` through `asset()` from `src/lib/asset.ts` so paths respect the base. To preview a Pages-style build locally: `BASE_PATH=/ddlu/ npm run build && npm run preview`.
+The site is served from the custom domain `darilynlu.com` (`public/CNAME`), so the build uses the root base path. To serve from `https://<user>.github.io/<repo>/` instead, build with `BASE_PATH=/<repo>/` and remove `public/CNAME`.
 
+Notes: the build copies `index.html` to `404.html` so deep links like `/projects/…` work on Pages, adds `.nojekyll` so Pages doesn't run Jekyll, and injects a strict Content-Security-Policy `<meta>` tag (Pages can't send headers). Reference files in `public/` through `asset()` from `src/lib/asset.ts` so paths respect the base. `docs/` is generated output, so don't edit it by hand.

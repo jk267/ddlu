@@ -2,4 +2,5 @@
 // Serving index.html as 404.html lets the client router handle those paths.
 import { copyFileSync } from 'node:fs'
 
-copyFileSync('dist/index.html', 'dist/404.html')
+const outDir = process.argv[2] ?? 'dist'
+copyFileSync(`${outDir}/index.html`, `${outDir}/404.html`)

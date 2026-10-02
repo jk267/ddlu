@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/spa-fallback.mjs",
+    "build": "tsc -b && vite build && node scripts/spa-fallback.mjs dist",
+    "build:docs": "tsc -b && vite build --outDir docs --emptyOutDir && node scripts/spa-fallback.mjs docs",
     "lint": "oxlint",
     "preview": "vite preview",
     "placeholders": "node scripts/generate-placeholders.mjs"
