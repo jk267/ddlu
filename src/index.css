@@ -33,6 +33,8 @@
   --color-ink-line: #0f0f0f26;
   --color-paper: #fcfaf8;
   --color-sand: #ece8df;
+  /* Transit-line yellow, pulled from the station render. Used sparingly. */
+  --color-accent: #f0b429;
 
   /* Fluid type scale, tuned against a 1440px wide viewport. */
   --text-display: clamp(3.25rem, 7.25vw, 6.5rem); /* 104px */
@@ -59,8 +61,8 @@
   }
 
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-accent);
+    color: var(--color-ink);
   }
 
   :focus-visible {

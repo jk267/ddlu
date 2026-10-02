@@ -48,20 +48,33 @@ export function Project() {
           {details.map((d) => (
             <div key={d.label}>
               <dt className="caps text-[16px] text-ink-muted">{d.label}</dt>
-              <dd className="caps mt-1 text-[16px] text-ink">{d.value}</dd>
+              <dd className="mt-1 text-[16px] leading-[1.35] text-ink">{d.value}</dd>
             </div>
           ))}
         </dl>
         <div className="md:col-span-2">
           <h2 className="caps text-[16px] text-ink-muted">Project overview</h2>
-          <p className="caps mt-1 max-w-[660px] text-[16px] text-ink">{project.overview}</p>
+          <p className="mt-1 max-w-[660px] text-[17px] leading-[1.5] text-ink">{project.overview}</p>
           {project.coreIdea && (
             <>
               <h2 className="caps mt-8 text-[16px] text-ink-muted">Core idea</h2>
-              <p className="caps mt-1 max-w-[660px] text-[16px] text-ink">{project.coreIdea}</p>
+              <p className="mt-1 max-w-[660px] text-[17px] leading-[1.5] text-ink">{project.coreIdea}</p>
             </>
           )}
-          {project.note && <p className="caps mt-8 max-w-[660px] text-[14px] text-ink-muted">{project.note}</p>}
+          {project.highlights && (
+            <>
+              <h2 className="caps mt-8 text-[16px] text-ink-muted">{project.highlights.title}</h2>
+              <ul className="mt-2 flex max-w-[660px] flex-col gap-3">
+                {project.highlights.items.map((item) => (
+                  <li key={item.slice(0, 20)} className="flex gap-3 text-[17px] leading-[1.5] text-ink">
+                    <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {project.note && <p className="mt-8 max-w-[660px] border-l-2 border-accent pl-4 text-[15px] leading-[1.5] text-ink-muted">{project.note}</p>}
         </div>
       </FadeIn>
 
@@ -86,13 +99,30 @@ export function Project() {
         ))}
       </div>
 
+      {project.translation && (
+        <FadeIn className="mt-[clamp(80px,9vw,140px)]">
+          <h2 className="serif-tight text-statement">{project.translation.title}</h2>
+          <dl className="mt-8 border-t border-ink-line">
+            {project.translation.rows.map((r) => (
+              <div key={r.finding} className="grid gap-2 border-b border-ink-line py-5 md:grid-cols-3 md:gap-6">
+                <dt className="caps text-[16px] text-ink-muted">{r.finding}</dt>
+                <dd className="text-[17px] leading-[1.5] text-ink md:col-span-2">
+                  <span className="mr-3 text-ink-muted" aria-hidden>→</span>
+                  {r.response}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
+      )}
+
       {project.reflection && (
         <FadeIn className="mt-[clamp(80px,9vw,140px)] grid gap-10 md:grid-cols-3 md:gap-6">
           <div className="md:col-span-2">
             <h2 className="serif-tight text-statement">{project.reflection.title}</h2>
             <div className="mt-8 flex max-w-[660px] flex-col gap-5">
               {project.reflection.paragraphs.map((p) => (
-                <p key={p.slice(0, 16)} className="caps text-[16px] text-ink">
+                <p key={p.slice(0, 16)} className="text-[17px] leading-[1.55] text-ink/80">
                   {p}
                 </p>
               ))}
@@ -100,7 +130,7 @@ export function Project() {
           </div>
           <div>
             <h3 className="caps text-[16px] text-ink-muted">{project.reflection.nextTitle}</h3>
-            <ul className="caps mt-1 flex flex-col gap-1 text-[16px] text-ink">
+            <ul className="mt-1 flex flex-col gap-1.5 text-[17px] leading-[1.35] text-ink">
               {project.reflection.next.map((n) => (
                 <li key={n}>{n}</li>
               ))}

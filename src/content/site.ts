@@ -4,18 +4,24 @@ import { asset } from '../lib/asset'
 export const site = {
   name: 'Darilyn Lu',
   role: 'Urban Planning + GIS',
-  timezone: 'GMT-7',
+  timezone: 'Southern California',
   email: 'darilynlu@gmail.com',
   intro:
-    'I am an Urban and Regional Planning student at Cal Poly Pomona, minoring in GIS. I combine fieldwork, research and visuals.',
+    'Urban and Regional Planning student at Cal Poly Pomona, minoring in GIS. I focus on transportation and infrastructure systems, using GIS, spatial analysis and fieldwork.',
+  snapshot: [
+    { label: 'School', value: 'Cal Poly Pomona' },
+    { label: 'Studying', value: 'Urban & Regional Planning, GIS minor' },
+    { label: 'Focus', value: 'Transportation and infrastructure systems' },
+    { label: 'Tools', value: 'ArcGIS, SketchUp, spatial analysis, fieldwork' },
+  ],
   about: {
     statement:
-      'I’m Darilyn Lu, an urban planning student at Cal Poly Pomona with a GIS minor. I study how cities work, who they work for, and how better design and data can make them fairer.',
+      'I became interested in planning because I was fascinated by cities. What kept me interested was realizing how complicated they actually are.',
     paragraphs: [
-      'I start with the place: walking the site, talking to the people who use it, and mapping what I find. The analysis comes easier once I understand how a street, a bus stop or a block actually gets used.',
-      'Outside of class I take the long way home when it passes a building or public space I like, which is most of the time. I keep a running map of the ones worth going back to.',
+      'The more I studied planning, the more I questioned ideas that looked good on paper. Where would people actually walk? Would anyone realistically take transit here? Who depends on this place now?',
+      'I focus on transportation and infrastructure systems, using GIS and spatial analysis to understand them, and I’m just as interested in how that information becomes a decision. I’m still early in my career. More than anything, I want to become a planner with good judgment: someone who can imagine what a place could become while understanding what it takes to make it work in the real world.',
     ],
-    portrait: asset('images/portrait.svg'),
+    portrait: asset('images/portrait.jpg'),
   },
   socials: [
     { label: 'X', href: 'https://x.com/' },

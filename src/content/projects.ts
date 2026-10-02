@@ -19,6 +19,11 @@ export type Reflection = {
   next: string[]
 }
 
+export type Translation = {
+  title: string
+  rows: { finding: string; response: string }[]
+}
+
 export type Project = {
   slug: string
   name: string
@@ -31,11 +36,18 @@ export type Project = {
   coreIdea?: string
   /** Optional note on the nature of the work, e.g. academic study. */
   note?: string
+  /** Short bulleted findings shown next to the overview. */
+  highlights?: { title: string; items: string[] }
+  /** Site finding -> design response pairs. */
+  translation?: Translation
   reflection?: Reflection
   cover: string
   hero: string
   gallery: GalleryImage[]
 }
+
+/* Placeholder helper, used only by the commented-out placeholder projects below.
+   Uncomment together with them to restore.
 
 const layout: GalleryImage['size'][] = ['full', 'half', 'half', 'full', 'half', 'half', 'full']
 
@@ -53,6 +65,7 @@ function images(slug: string, name: string) {
     })),
   }
 }
+*/
 
 export const projects: Project[] = [
   {
@@ -108,6 +121,113 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'student-grove',
+    name: 'The Student Grove',
+    tags: ['Placemaking', 'Community Research'],
+    role: 'Environmental analysis; oral-history research and analysis; historical and future-development research; site analysis; collaborative design; site sections; assembly diagram; editing',
+    client: 'Academic studio (team project)',
+    type: 'Placemaking proposal, South Garey Ave, Pomona',
+    overview: 'Evidence-based placemaking along South Garey Avenue in Pomona.',
+    coreIdea:
+      'The project examined a network of schools and community resources along South Garey Avenue. The team combined transportation and land-use analysis with research and field observations before developing a placemaking proposal.',
+    translation: {
+      title: 'Design translation',
+      rows: [
+        {
+          finding: 'Extreme heat and limited shade',
+          response: 'Tree canopy, covered study seating, and rest areas throughout the site',
+        },
+        {
+          finding: 'Few free destinations for youth',
+          response: 'A flexible stage, recreation, community gardens, and space to spend time',
+        },
+        {
+          finding: 'Need for educational support',
+          response: 'A direct physical connection to the adjacent Youth and Family Club',
+        },
+        {
+          finding: 'Access barriers in the corridor',
+          response: 'Flat pathways, ramped stage access, lighting, and a safer bicycle concept',
+        },
+      ],
+    },
+    cover: asset('/images/projects/student-grove/cover.jpg'),
+    hero: asset('/images/projects/student-grove/hero.jpg'),
+    gallery: [
+      {
+        src: asset('/images/projects/student-grove/study-area.jpg'),
+        alt: 'Land-use map of the study area along South Garey Avenue, with bus route and bike lane',
+        size: 'half',
+        aspect: '1 / 1',
+        contain: true,
+        caption: 'Study area: land use, bus route and bike lane',
+      },
+      {
+        src: asset('/images/projects/student-grove/proposed-design.jpg'),
+        alt: 'Axonometric of the proposed park with callouts for study seating, lighting, tree cover, pathing and access ramps',
+        size: 'half',
+        aspect: '1 / 1',
+        contain: true,
+        caption: 'Proposed design',
+      },
+    ],
+  },
+  {
+    slug: 'santa-ana-nighttime-crashes',
+    name: 'Nighttime Crash Patterns and Hotspots in Santa Ana',
+    tags: ['GIS', 'Transportation Safety'],
+    role: 'GIS analysis: crash-density mapping, spatial joins, and hotspot identification',
+    client: 'URP4350L, Assignment 2',
+    type: 'GIS safety analysis, Santa Ana',
+    overview:
+      'A GIS-based transportation safety analysis examining how nighttime crashes are spatially distributed across Santa Ana compared with daytime crashes.',
+    coreIdea:
+      'The project asks whether nighttime crashes form distinct spatial patterns and what factors may help explain those concentrations. Five arterial intersections were identified as nighttime hotspots, with nighttime crashes making up roughly 58–75% of crashes within their 500-foot study areas.',
+    highlights: {
+      title: 'Key findings',
+      items: [
+        'Identified five nighttime crash hotspots using crash-density mapping and consistent 500-foot study areas.',
+        'Compared daytime vs. nighttime collision patterns using spatial joins and crash attributes.',
+        'Found greater DUI involvement at night, while unsafe speed occurred substantially in both periods.',
+        'Found substantially more severe nighttime outcomes: 9.6% of nighttime victims were killed or seriously injured versus about 2.1% during the day.',
+      ],
+    },
+    cover: asset('/images/projects/santa-ana-nighttime-crashes/cover.jpg'),
+    hero: asset('/images/projects/santa-ana-nighttime-crashes/hero.jpg'),
+    gallery: [
+      {
+        src: asset('/images/projects/santa-ana-nighttime-crashes/overall.jpg'),
+        alt: 'Kernel density map of all crashes in Santa Ana',
+        size: 'full',
+        aspect: '2048 / 1583',
+        caption: 'Figure 1. Overall crash density in Santa Ana',
+      },
+      {
+        src: asset('/images/projects/santa-ana-nighttime-crashes/daytime.jpg'),
+        alt: 'Kernel density map of daytime crashes in Santa Ana',
+        size: 'half',
+        aspect: '2048 / 1583',
+        caption: 'Figure 2a. Daytime crash density',
+      },
+      {
+        src: asset('/images/projects/santa-ana-nighttime-crashes/nighttime.jpg'),
+        alt: 'Kernel density map of nighttime crashes in Santa Ana',
+        size: 'half',
+        aspect: '2048 / 1583',
+        caption: 'Figure 2b. Nighttime crash density',
+      },
+      {
+        src: asset('/images/projects/santa-ana-nighttime-crashes/hotspots.jpg'),
+        alt: 'Nighttime crash hotspots with five 500-foot study areas',
+        size: 'full',
+        aspect: '2048 / 1583',
+        contain: true,
+        caption: 'Figure 3. Nighttime crash hotspots and 500-foot study areas',
+      },
+    ],
+  },
+  /* Placeholder projects (kept for reference; uncomment to restore, along with images() above):
   {
     slug: 'ostro-coffee',
     name: 'Ostro Coffee',
@@ -174,6 +294,7 @@ export const projects: Project[] = [
       'Dusk makes chocolate meant for the end of the day. The brand is built on low light and slow moments: muted olive tones, a script mark, and boxes designed to be opened slowly.',
     ...images('dusk-chocolate', 'Dusk Chocolate'),
   },
+  */
 ]
 
 export function getProject(slug: string | undefined) {

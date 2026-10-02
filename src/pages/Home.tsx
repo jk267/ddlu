@@ -15,6 +15,7 @@ export function Home() {
     <>
       <title>{`${site.name} — ${site.role}`}</title>
       <Hero />
+      <Snapshot />
       <Projects />
       <About />
     </>
@@ -47,21 +48,41 @@ function Hero() {
         animate={loaded ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 1.2, ease, delay: 0.5 }}
       >
-        <p className="caps max-w-[420px] text-[16px] leading-[1.3] text-ink md:text-[18px]">{site.intro}</p>
+        <p className="max-w-[460px] text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
         <ArrowLink href="#contact" className="md:col-start-3">
-          Let’s talk
+          Get in touch
         </ArrowLink>
       </motion.div>
     </section>
   )
 }
 
+function Snapshot() {
+  return (
+    <section className="page-x pt-[clamp(48px,6vw,88px)]" aria-label="Snapshot">
+      <FadeIn>
+        <dl className="grid gap-x-6 gap-y-5 border-t border-ink-line pt-4 sm:grid-cols-2 md:grid-cols-4">
+          {site.snapshot.map((item) => (
+            <div key={item.label}>
+              <dt className="caps flex items-center gap-2 text-[13px] text-ink-muted">
+                <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+                {item.label}
+              </dt>
+              <dd className="mt-1 max-w-[280px] text-[17px] leading-[1.35] text-ink">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </FadeIn>
+    </section>
+  )
+}
+
 function Projects() {
   return (
-    <section className="page-x pt-[clamp(80px,10.5vw,150px)]" aria-label="Selected projects">
+    <section className="page-x pt-[clamp(80px,10.5vw,150px)]" aria-label="Selected work">
       <RevealText
         as="h2"
-        text="Selected projects"
+        text="Selected work"
         className="serif-tight mb-[clamp(24px,3.5vw,52px)] text-display"
       />
       <ProjectGrid projects={projects} />
@@ -80,18 +101,18 @@ function About() {
               src={site.about.portrait}
               alt={`Portrait of ${site.name}`}
               loading="lazy"
-              className="h-full w-full object-cover grayscale"
+              className="h-full w-full object-cover object-[50%_25%]"
             />
           </div>
         </FadeIn>
-        <FadeIn delay={0.1} className="flex max-w-[440px] flex-col gap-5">
+        <FadeIn delay={0.1} className="flex max-w-[480px] flex-col gap-5">
           {site.about.paragraphs.map((p) => (
-            <p key={p.slice(0, 16)} className="caps text-[16px] text-ink-muted">
+            <p key={p.slice(0, 16)} className="text-[17px] leading-[1.55] text-ink/80">
               {p}
             </p>
           ))}
           <ArrowLink href="#contact" className="mt-4">
-            Let’s talk
+            Get in touch
           </ArrowLink>
         </FadeIn>
       </div>
