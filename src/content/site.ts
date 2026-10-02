@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 // All site-wide copy lives here. Replace the placeholder values with your own.
 export const site = {
   name: 'Darilyn Lu',
@@ -8,16 +10,15 @@ export const site = {
     'I am an Urban and Regional Planning student at Cal Poly Pomona, minoring in GIS. I combine fieldwork, research and visuals.',
   about: {
     statement:
-      'I’m Darilyn Lu, a brand designer based in Brooklyn. I design strategic brand identities that help ambitious businesses earn instant trust and attract better clients.',
+      'I’m Darilyn Lu, an urban planning student at Cal Poly Pomona with a GIS minor. I study how cities work, who they work for, and how better design and data can make them fairer.',
     paragraphs: [
-      'I don’t start with the logo. I start with what the business is trying to become, because a mark that looks good and means nothing falls apart under the first question. The design comes easily once we know what we’re designing for.',
-      'Outside of work I run early, before the city starts. I watch a film most nights, usually alone, usually one I’ve already seen. And I take the long way home when it goes past a building I like, which is most of the time.',
+      'I start with the place: walking the site, talking to the people who use it, and mapping what I find. The analysis comes easier once I understand how a street, a bus stop or a block actually gets used.',
+      'Outside of class I take the long way home when it passes a building or public space I like, which is most of the time. I keep a running map of the ones worth going back to.',
     ],
-    portrait: '/images/portrait.svg',
+    portrait: asset('images/portrait.svg'),
   },
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com/' },
     { label: 'X', href: 'https://x.com/' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/darilyn-lu' },
   ],
 }

@@ -73,3 +73,13 @@ src/
 - **Cloudflare Pages**: SPA fallback is automatic when there's no `404.html`.
 
 Before going live, also add a PNG/JPG social share image (`og:image` in `index.html`). Social platforms don't accept SVG.
+
+## Deploying to GitHub Pages
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `dist/`.
+
+1. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions** (one-time).
+2. The site is served at `https://<user>.github.io/<repo>/`. The workflow sets `BASE_PATH` to `/<repo>/` automatically; for a custom domain or a `<user>.github.io` repo, set `BASE_PATH: /` in the workflow.
+
+Notes: the build copies `index.html` to `404.html` so deep links like `/projects/…` work on Pages, and it injects a strict Content-Security-Policy `<meta>` tag (Pages can't send headers). Reference files in `public/` through `asset()` from `src/lib/asset.ts` so paths respect the base. To preview a Pages-style build locally: `BASE_PATH=/ddlu/ npm run build && npm run preview`.
+

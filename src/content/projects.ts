@@ -1,8 +1,22 @@
+import { asset } from '../lib/asset'
+
 export type GalleryImage = {
   src: string
   alt: string
   /** `full` spans the whole row, `half` sits next to another half. */
   size: 'full' | 'half'
+  caption?: string
+  /** Show the whole image on a white card instead of cropping it (for maps and diagrams). */
+  contain?: boolean
+  /** CSS aspect-ratio for the frame, e.g. `1864 / 1214`. Defaults by `size`. */
+  aspect?: string
+}
+
+export type Reflection = {
+  title: string
+  paragraphs: string[]
+  nextTitle: string
+  next: string[]
 }
 
 export type Project = {
@@ -13,6 +27,11 @@ export type Project = {
   client: string
   type: string
   overview: string
+  /** Optional one-line thesis shown under the overview. */
+  coreIdea?: string
+  /** Optional note on the nature of the work, e.g. academic study. */
+  note?: string
+  reflection?: Reflection
   cover: string
   hero: string
   gallery: GalleryImage[]
@@ -23,12 +42,12 @@ const layout: GalleryImage['size'][] = ['full', 'half', 'half', 'full', 'half', 
 // Placeholder images live in public/images/projects/<slug>/. Drop real images in
 // and update the paths below (any format works: .jpg, .webp, .avif, .svg).
 function images(slug: string, name: string) {
-  const base = `/images/projects/${slug}`
+  const base = `images/projects/${slug}`
   return {
-    cover: `${base}/cover.svg`,
-    hero: `${base}/hero.svg`,
+    cover: asset(`${base}/cover.svg`),
+    hero: asset(`${base}/hero.svg`),
     gallery: layout.map((size, i) => ({
-      src: `${base}/${String(i + 1).padStart(2, '0')}.svg`,
+      src: asset(`${base}/${String(i + 1).padStart(2, '0')}.svg`),
       alt: `${name} image ${i + 1}`,
       size,
     })),
@@ -36,6 +55,59 @@ function images(slug: string, name: string) {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'steppes-on-the-riverfront',
+    name: 'Steppes on the Riverfront',
+    tags: ['Transit-Oriented Development', 'Complete Streets'],
+    role: 'Land-use and transportation analysis; site planning; streetscape concepts; 3D visualizations; graphic communication',
+    client: 'Academic studio',
+    type: 'Station-area concept, Pico Rivera',
+    overview:
+      'A conceptual transit-oriented district in Pico Rivera and a reflection on feasibility. The concept pairs a station area with a mixed-use district and a complete-streets corridor.',
+    coreIdea: 'Treat mobility and public space as one connected district instead of separate investments.',
+    note: 'Conceptual academic study. The assignment emphasized visioning and visual communication; the reflection below covers the questions a professional feasibility process would need to resolve.',
+    reflection: {
+      title: 'The questions that began after the rendering',
+      paragraphs: [
+        'The proposal gave us room to think ambitiously. Revisiting it later made the site conditions and surroundings more important: the district was placed within a floodplain and already served a water-management purpose, so adding buildings and rail infrastructure would require much more study and coordination.',
+        'That dilemma allowed me to think about the work between a vision and its delivery. A professional process would test environmental compatibility and refine the concept in order to gauge its long-term viability.',
+      ],
+      nextTitle: 'What I would study next',
+      next: [
+        'Flood and groundwater performance',
+        'Ownership, approvals, and interagency roles',
+        'Transit demand and station access',
+        'Cost, phasing, and operations',
+      ],
+    },
+    cover: asset('/images/projects/steppes-on-the-riverfront/station.jpg'),
+    hero: asset('/images/projects/steppes-on-the-riverfront/station.jpg'),
+    gallery: [
+      {
+        src: asset('/images/projects/steppes-on-the-riverfront/typology.jpg'),
+        alt: 'Rendering of a mixed-use building at dusk with people walking past',
+        size: 'half',
+        aspect: '1 / 1',
+        caption: 'Mixed-use building typology',
+      },
+      {
+        src: asset('/images/projects/steppes-on-the-riverfront/density.jpg'),
+        alt: 'Diagrams comparing dwelling units per acre and floor-area ratio',
+        size: 'half',
+        aspect: '1 / 1',
+        contain: true,
+        caption: 'Density reference: dwelling units per acre and floor-area ratio',
+      },
+      {
+        src: asset('/images/projects/steppes-on-the-riverfront/street-section.jpg'),
+        alt: 'Plan-view street sections of the existing 176 ft and proposed 136 ft street',
+        size: 'full',
+        aspect: '2048 / 545',
+        contain: true,
+        caption: 'Existing and proposed street section',
+      },
+    ],
+  },
   {
     slug: 'ostro-coffee',
     name: 'Ostro Coffee',

@@ -15,8 +15,8 @@ export function Project() {
 
   const details = [
     { label: 'Role', value: project.role },
-    { label: 'Client', value: project.client },
-    { label: 'Project type', value: project.type },
+    { label: 'Client / course', value: project.client },
+    { label: 'Focus', value: project.type },
   ]
 
   return (
@@ -55,18 +55,59 @@ export function Project() {
         <div className="md:col-span-2">
           <h2 className="caps text-[16px] text-ink-muted">Project overview</h2>
           <p className="caps mt-1 max-w-[660px] text-[16px] text-ink">{project.overview}</p>
+          {project.coreIdea && (
+            <>
+              <h2 className="caps mt-8 text-[16px] text-ink-muted">Core idea</h2>
+              <p className="caps mt-1 max-w-[660px] text-[16px] text-ink">{project.coreIdea}</p>
+            </>
+          )}
+          {project.note && <p className="caps mt-8 max-w-[660px] text-[14px] text-ink-muted">{project.note}</p>}
         </div>
       </FadeIn>
 
       <div className="mt-[clamp(48px,4.5vw,64px)] grid gap-6 md:grid-cols-2">
         {project.gallery.map((img) => (
           <FadeIn key={img.src} className={img.size === 'full' ? 'md:col-span-2' : ''}>
-            <div className={`overflow-hidden bg-sand ${img.size === 'full' ? 'aspect-[16/11]' : 'aspect-[80/62]'}`}>
-              <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+            <div
+              className={`overflow-hidden ${img.contain ? 'bg-white' : 'bg-sand'} ${
+                img.aspect ? '' : img.size === 'full' ? 'aspect-[16/11]' : 'aspect-[80/62]'
+              }`}
+              style={img.aspect ? { aspectRatio: img.aspect } : undefined}
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                className={`h-full w-full ${img.contain ? 'object-contain' : 'object-cover'}`}
+              />
             </div>
+            {img.caption && <p className="caps mt-2 text-[14px] text-ink-muted">{img.caption}</p>}
           </FadeIn>
         ))}
       </div>
+
+      {project.reflection && (
+        <FadeIn className="mt-[clamp(80px,9vw,140px)] grid gap-10 md:grid-cols-3 md:gap-6">
+          <div className="md:col-span-2">
+            <h2 className="serif-tight text-statement">{project.reflection.title}</h2>
+            <div className="mt-8 flex max-w-[660px] flex-col gap-5">
+              {project.reflection.paragraphs.map((p) => (
+                <p key={p.slice(0, 16)} className="caps text-[16px] text-ink">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="caps text-[16px] text-ink-muted">{project.reflection.nextTitle}</h3>
+            <ul className="caps mt-1 flex flex-col gap-1 text-[16px] text-ink">
+              {project.reflection.next.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
+      )}
 
       <section className="pt-[clamp(100px,11vw,160px)]" aria-label="Other projects">
         <RevealText as="h2" text="Other projects" className="serif-tight mb-[clamp(24px,2vw,32px)] text-display" />
