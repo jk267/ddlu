@@ -11,8 +11,8 @@ export function Header() {
         </Link>
         <p className="caps hidden text-[16px] text-ink-muted md:block">{site.role}</p>
         <div className="flex items-center justify-end gap-6 md:justify-between">
-          <p className="caps text-[16px] text-ink-muted">{site.timezone}</p>
-          <a href={`mailto:${site.email}`} className="group caps hidden text-[16px] text-ink sm:block">
+          <p className="caps hidden text-[16px] text-ink-muted md:block">{site.timezone}</p>
+          <a href={`mailto:${site.email}`} className="group caps text-[16px] text-ink">
             <RollText>Contact</RollText>
           </a>
         </div>

@@ -24,7 +24,6 @@ export const site = {
     portrait: asset('images/portrait.jpg'),
   },
   socials: [
-    { label: 'X', href: 'https://x.com/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/darilyn-lu' },
   ],
 }

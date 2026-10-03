@@ -49,7 +49,7 @@ function Hero() {
         transition={{ duration: 1.2, ease, delay: 0.5 }}
       >
         <p className="max-w-[460px] text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
-        <ArrowLink href={`mailto:${site.email}`} className="md:col-start-3">
+        <ArrowLink href="#contact" className="md:col-start-3">
           Get in touch
         </ArrowLink>
       </motion.div>
@@ -111,7 +111,7 @@ function About() {
               {p}
             </p>
           ))}
-          <ArrowLink href={`mailto:${site.email}`} className="mt-4">
+          <ArrowLink href="#contact" className="mt-4">
             Get in touch
           </ArrowLink>
         </FadeIn>

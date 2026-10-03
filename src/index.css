@@ -51,9 +51,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* No rubber-band bounce: it exposed the lighter page background above the grain overlay on mobile. */
+    overscroll-behavior-y: none;
   }
 
   body {
+    background: var(--color-paper);
     overflow-x: clip;
     font-family: var(--font-sans);
     font-size: 16px;
