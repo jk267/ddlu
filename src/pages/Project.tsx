@@ -106,9 +106,9 @@ export function Project() {
             {project.translation.rows.map((r) => (
               <div key={r.finding} className="grid gap-2 border-b border-ink-line py-5 md:grid-cols-3 md:gap-6">
                 <dt className="caps text-[16px] text-ink-muted">{r.finding}</dt>
-                <dd className="text-[17px] leading-[1.5] text-ink md:col-span-2">
-                  <span className="mr-3 text-ink-muted" aria-hidden>→</span>
-                  {r.response}
+                <dd className="flex gap-3 text-[17px] leading-[1.5] text-ink md:col-span-2">
+                  <span className="shrink-0 text-ink-muted" aria-hidden>→</span>
+                  <span>{r.response}</span>
                 </dd>
               </div>
             ))}

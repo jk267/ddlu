@@ -6,11 +6,14 @@ export const site = {
   role: 'Urban Planning + GIS',
   timezone: 'Southern California',
   email: 'darilynlu@gmail.com',
-  intro:
-    'Urban and Regional Planning student at Cal Poly Pomona, minoring in GIS. I focus on transportation and infrastructure systems, using GIS, spatial analysis and fieldwork.',
+  intro: 'Urban and Regional Planning student at Cal Poly Pomona.',
+  // Edit this to match what you're actually looking for.
+  lookingFor: {
+    status: 'Open to opportunities',
+    text: 'Looking for planning internships and entry-level roles in transportation, GIS and infrastructure.',
+  },
   snapshot: [
-    { label: 'School', value: 'Cal Poly Pomona' },
-    { label: 'Studying', value: 'Urban & Regional Planning, GIS minor' },
+    { label: 'Minor', value: 'GIS' },
     { label: 'Focus', value: 'Transportation and infrastructure systems' },
     { label: 'Tools', value: 'ArcGIS, SketchUp, spatial analysis, fieldwork' },
   ],

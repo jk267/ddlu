@@ -31,7 +31,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             className="relative h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[0.52]"
           />
         </div>
-        <div className="mt-2.5 grid grid-cols-[44.7%_1fr] items-baseline">
+        <div className="mt-2.5 grid grid-cols-1 gap-y-1 sm:grid-cols-[44.7%_1fr] sm:items-baseline">
           <h3 className="caps text-[16px] text-ink">{project.name}</h3>
           <ul className="flex flex-wrap gap-x-3 caps text-[14px] text-ink-muted">
             {project.tags.map((tag) => (

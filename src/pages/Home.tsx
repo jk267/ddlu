@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { ArrowLink } from '../components/ArrowLink'
 import { FitText } from '../components/FitText'
+import { HeroMap } from '../components/HeroMap'
 import { useLoaded } from '../components/Preloader'
 import { ProjectGrid } from '../components/ProjectCard'
 import { FadeIn, RevealText } from '../components/Reveal'
@@ -30,11 +31,12 @@ function Hero() {
 
   return (
     <section ref={ref} className="page-x relative flex min-h-[max(100svh,560px)] flex-col pt-[50px] pb-6">
+      <HeroMap play={loaded} />
       <h1 className="sr-only">
         {site.name}, {site.role}
       </h1>
 
-      <div className="flex flex-1 flex-col justify-center">
+      <div className="relative z-10 flex flex-1 flex-col justify-center">
         <motion.div style={{ y: titleY }}>
           <FitText className="serif-tight text-ink" label={site.name}>
             <RevealText text={site.name} byChar play={loaded} stagger={0.05} className="inline" />
@@ -43,15 +45,23 @@ function Hero() {
       </div>
 
       <motion.div
-        className="grid items-end gap-8 pt-10 md:mt-auto md:grid-cols-3 md:gap-6"
+        className="relative z-10 grid items-end gap-8 pt-10 md:mt-auto md:grid-cols-3 md:gap-6"
         initial={{ opacity: 0, y: 20 }}
         animate={loaded ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 1.2, ease, delay: 0.5 }}
       >
         <p className="max-w-[460px] text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
-        <ArrowLink href={`mailto:${site.email}`} className="md:col-start-3">
-          Get in touch
-        </ArrowLink>
+        <div className="flex flex-col gap-4 md:col-start-3">
+          <p className="caps flex items-center gap-2 text-[13px] text-ink-muted">
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
+            {site.lookingFor.status}
+          </p>
+          <p className="max-w-[420px] text-[17px] leading-[1.4] text-ink">{site.lookingFor.text}</p>
+          <ArrowLink href={`mailto:${site.email}`}>Get in touch</ArrowLink>
+        </div>
       </motion.div>
     </section>
   )
@@ -61,7 +71,7 @@ function Snapshot() {
   return (
     <section className="page-x pt-[clamp(48px,6vw,88px)]" aria-label="Snapshot">
       <FadeIn>
-        <dl className="grid gap-x-6 gap-y-5 border-t border-ink-line pt-4 sm:grid-cols-2 md:grid-cols-4">
+        <dl className="grid gap-x-6 gap-y-5 border-t border-ink-line pt-4 md:grid-cols-3">
           {site.snapshot.map((item) => (
             <div key={item.label}>
               <dt className="caps flex items-center gap-2 text-[13px] text-ink-muted">
