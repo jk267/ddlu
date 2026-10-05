@@ -72,14 +72,18 @@ function Snapshot() {
   return (
     <section className="page-x pt-[clamp(48px,6vw,88px)]" aria-label="At a glance">
       <FadeIn>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+        {/* Phones: a ruled list (label left, value right). Desktop: four columns under dark rules. */}
+        <dl className="border-b border-ink-line md:grid md:grid-cols-4 md:gap-x-6 md:border-b-0">
           {site.snapshot.map((item) => (
-            <div key={item.label} className="border-t border-ink pt-3">
-              <dt className="caps flex items-center gap-2 text-[12px] text-ink-muted">
-                <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+            <div
+              key={item.label}
+              className="grid grid-cols-[6.75rem_1fr] gap-x-4 border-t border-ink-line py-3.5 md:block md:border-ink md:pt-3 md:pb-0"
+            >
+              <dt className="caps flex items-start gap-2 pt-[3px] text-[12px] text-ink-muted md:items-center md:pt-0">
+                <span className="mt-[5px] size-1.5 shrink-0 rounded-full bg-accent md:mt-0" aria-hidden />
                 {item.label}
               </dt>
-              <dd className="mt-2 text-[17px] leading-[1.3] text-ink">{item.value}</dd>
+              <dd className="text-[16px] leading-[1.35] text-ink md:mt-2 md:text-[17px] md:leading-[1.3]">{item.value}</dd>
             </div>
           ))}
         </dl>
