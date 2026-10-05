@@ -19,7 +19,7 @@ export function ArrowLink({ href, children, className = '' }: Props) {
     }
   }
 
-  const classes = `group relative flex items-center justify-between pb-1 caps text-[20px] leading-[1.2] text-ink ${className}`
+  const classes = `group relative flex items-center before:absolute before:inset-x-0 before:-inset-y-2.5 justify-between pb-1 caps text-[20px] leading-[1.2] text-ink ${className}`
   const content = (
     <>
       <RollText>{children}</RollText>

@@ -32,6 +32,8 @@ export type Project = {
   client: string
   type: string
   overview: string
+  /** One-line takeaway shown on the project card. */
+  summary?: string
   /** Optional one-line thesis shown under the overview. */
   coreIdea?: string
   /** Optional note on the nature of the work, e.g. academic study. */
@@ -70,6 +72,8 @@ function images(slug: string, name: string) {
 export const projects: Project[] = [
   {
     slug: 'steppes-on-the-riverfront',
+    summary:
+      'A station-area concept that treats mobility and public space as one district, plus a reflection on feasibility.',
     name: 'Steppes on the Riverfront',
     tags: ['Transit-Oriented Development', 'Complete Streets'],
     role: 'Land-use and transportation analysis; site planning; streetscape concepts; 3D visualizations; graphic communication',
@@ -123,6 +127,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'student-grove',
+    summary:
+      'Four site findings from South Garey Avenue, each translated into a design response.',
     name: 'The Student Grove',
     tags: ['Placemaking', 'Community Research'],
     role: 'Environmental analysis; oral-history research and analysis; historical and future-development research; site analysis; collaborative design; site sections; assembly diagram; editing',
@@ -175,6 +181,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'santa-ana-nighttime-crashes',
+    summary:
+      'Five nighttime hotspots mapped; 9.6% of nighttime victims killed or seriously injured vs. about 2.1% by day.',
     name: 'Nighttime Crash Patterns and Hotspots in Santa Ana',
     tags: ['GIS', 'Transportation Safety'],
     role: 'GIS analysis: crash-density mapping, spatial joins, and hotspot identification',

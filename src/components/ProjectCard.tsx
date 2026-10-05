@@ -39,6 +39,9 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             ))}
           </ul>
         </div>
+        {project.summary && (
+          <p className="mt-2 max-w-[560px] text-[15px] leading-[1.4] text-ink-muted">{project.summary}</p>
+        )}
       </Link>
     </FadeIn>
   )

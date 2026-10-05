@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { ArrowLink } from '../components/ArrowLink'
 import { FitText } from '../components/FitText'
-import { HeroMap } from '../components/HeroMap'
+import { HeroMap, MobileRoute } from '../components/HeroMap'
 import { useLoaded } from '../components/Preloader'
 import { ProjectGrid } from '../components/ProjectCard'
 import { FadeIn, RevealText } from '../components/Reveal'
@@ -41,6 +41,7 @@ function Hero() {
           <FitText className="serif-tight text-ink" label={site.name}>
             <RevealText text={site.name} byChar play={loaded} stagger={0.05} className="inline" />
           </FitText>
+          <MobileRoute play={loaded} />
         </motion.div>
       </div>
 
@@ -50,7 +51,7 @@ function Hero() {
         animate={loaded ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 1.2, ease, delay: 0.5 }}
       >
-        <p className="max-w-[460px] text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
+        <p className="max-w-[460px] text-balance text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
         <div className="flex flex-col gap-4 md:col-start-3">
           <p className="caps flex items-center gap-2 text-[13px] text-ink-muted">
             <span className="relative flex size-2" aria-hidden>
@@ -69,16 +70,16 @@ function Hero() {
 
 function Snapshot() {
   return (
-    <section className="page-x pt-[clamp(48px,6vw,88px)]" aria-label="Snapshot">
+    <section className="page-x pt-[clamp(48px,6vw,88px)]" aria-label="At a glance">
       <FadeIn>
-        <dl className="grid gap-x-6 gap-y-5 border-t border-ink-line pt-4 md:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
           {site.snapshot.map((item) => (
-            <div key={item.label}>
-              <dt className="caps flex items-center gap-2 text-[13px] text-ink-muted">
+            <div key={item.label} className="border-t border-ink pt-3">
+              <dt className="caps flex items-center gap-2 text-[12px] text-ink-muted">
                 <span className="size-1.5 rounded-full bg-accent" aria-hidden />
                 {item.label}
               </dt>
-              <dd className="mt-1 max-w-[280px] text-[17px] leading-[1.35] text-ink">{item.value}</dd>
+              <dd className="mt-2 text-[17px] leading-[1.3] text-ink">{item.value}</dd>
             </div>
           ))}
         </dl>
