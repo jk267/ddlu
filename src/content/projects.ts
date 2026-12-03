@@ -44,6 +44,8 @@ export type Project = {
   translation?: Translation
   reflection?: Reflection
   cover: string
+  /** Show the whole cover on this colour instead of cropping it to the card (for maps and wide renders). */
+  coverBackground?: string
   hero: string
   gallery: GalleryImage[]
 }
@@ -159,6 +161,7 @@ export const projects: Project[] = [
       ],
     },
     cover: asset('/images/projects/student-grove/cover.jpg'),
+    coverBackground: '#ffffff',
     hero: asset('/images/projects/student-grove/hero.jpg'),
     gallery: [
       {
@@ -202,6 +205,7 @@ export const projects: Project[] = [
       ],
     },
     cover: asset('/images/projects/santa-ana-nighttime-crashes/cover.jpg'),
+    coverBackground: '#212224',
     hero: asset('/images/projects/santa-ana-nighttime-crashes/hero.jpg'),
     gallery: [
       {
@@ -232,6 +236,63 @@ export const projects: Project[] = [
         aspect: '2048 / 1583',
         contain: true,
         caption: 'Figure 3. Nighttime crash hotspots and 500-foot study areas',
+      },
+    ],
+  },
+  {
+    slug: 'pasadena-safety-plan',
+    summary:
+      'Orange Grove Blvd corridor study: leading pedestrian intervals at three intersections estimated to cut eligible pedestrian crashes 13% over ten years.',
+    name: 'Pasadena Safety Plan and Analysis',
+    tags: ['GIS', 'Safety Modeling'],
+    role: 'GIS analysis and safety modeling: crash-density mapping, spatial joins, crash-pattern analysis, and Python visualization',
+    client: 'URP4350, Final Research Project',
+    type: 'Pedestrian and bicycle safety, Pasadena',
+    overview:
+      'A transportation safety study using SWITRS crash records from 2020–2024 to identify pedestrian and bicycle crash concentrations in Pasadena and evaluate potential improvements along Orange Grove Boulevard.',
+    coreIdea:
+      'The project connects citywide crash mapping with a detailed corridor analysis to identify recurring conflicts and recommend targeted improvements. Published crash modification factors were used to estimate potential safety benefits, with Python visualizing the ten-year scenarios.',
+    highlights: {
+      title: 'Key findings',
+      items: [
+        'Examined 29 corridor crashes: 18 pedestrian and 11 bicycle, including six fatal or serious-injury crashes.',
+        'Found that turning vehicles were involved in 90% of the 10 pedestrian intersection-crosswalk crashes.',
+        'Identified broadside collisions as 81.8% of bicycle crashes.',
+        'Proposed leading pedestrian intervals at three intersections. The scenario estimated 13% fewer eligible pedestrian crashes, or approximately three prevented over ten years, subject to site suitability and modeling assumptions.',
+      ],
+    },
+    cover: asset('/images/projects/pasadena-safety-plan/cover.jpg'),
+    coverBackground: '#ffffff',
+    hero: asset('/images/projects/pasadena-safety-plan/hero.jpg'),
+    gallery: [
+      {
+        src: asset('/images/projects/pasadena-safety-plan/concentrations.jpg'),
+        alt: 'Hexagon map of pedestrian and bicycle crash concentrations in Pasadena, with an inset of the Orange Grove Boulevard hotspot',
+        size: 'full',
+        aspect: '2048 / 1583',
+        caption: 'Figure 1. Pedestrian and bicycle crash concentrations',
+      },
+      {
+        src: asset('/images/projects/pasadena-safety-plan/pedestrian-density.jpg'),
+        alt: 'Kernel density map of pedestrian crashes in Pasadena, with an inset of the Orange Grove Boulevard hotspot',
+        size: 'half',
+        aspect: '2048 / 1583',
+        caption: 'Figure 2a. Pedestrian crash density',
+      },
+      {
+        src: asset('/images/projects/pasadena-safety-plan/bicycle-density.jpg'),
+        alt: 'Kernel density map of bicycle crashes in Pasadena, with an inset of the Orange Grove Boulevard hotspot',
+        size: 'half',
+        aspect: '2048 / 1583',
+        caption: 'Figure 2b. Bicycle crash density',
+      },
+      {
+        src: asset('/images/projects/pasadena-safety-plan/lpi-scenario.png'),
+        alt: 'Line chart of cumulative expected pedestrian crashes over ten years on Orange Grove, with and without proposed leading pedestrian intervals: 20.0 versus 17.4',
+        size: 'full',
+        aspect: '2048 / 1331',
+        contain: true,
+        caption: 'Figure 3. Ten-year pedestrian crash scenario with proposed leading pedestrian intervals',
       },
     ],
   },

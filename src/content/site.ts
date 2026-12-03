@@ -8,12 +8,7 @@ export const site = {
   email: 'darilynlu@gmail.com',
   // Put your PDF at public/resume.pdf and set this to 'resume.pdf' to show a Résumé link in the header.
   resume: '',
-  intro: 'Aspiring planner studying urban and regional planning at Cal Poly Pomona.',
-  // Edit this to match what you're actually looking for.
-  lookingFor: {
-    status: 'Open to opportunities',
-    text: 'Seeking planning internships and entry-level roles, especially in transportation, GIS and infrastructure.',
-  },
+  intro: 'Urban and Regional Planning at Cal Poly Pomona',
   snapshot: [
     { label: 'Education', value: 'Cal Poly Pomona' },
     { label: 'Area of study', value: 'Urban & Regional Planning, GIS minor' },
@@ -22,7 +17,7 @@ export const site = {
   ],
   about: {
     statement:
-      'I became interested in planning because I was fascinated by cities. What kept me interested was realizing how complicated they actually are.',
+      'Good planning starts when the first answer stops being enough.',
     paragraphs: [
       'The more I studied planning, the more I questioned ideas that looked good on paper. Where would people actually walk? Would anyone realistically take transit here? Who depends on this place now?',
       'I focus on transportation and infrastructure systems, using GIS and spatial analysis to understand them, and I’m just as interested in how that information becomes a decision. I’m still early in my career. More than anything, I want to become a planner with good judgment: someone who can imagine what a place could become while understanding what it takes to make it work in the real world.',

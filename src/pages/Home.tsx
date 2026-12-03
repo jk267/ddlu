@@ -53,14 +53,6 @@ function Hero() {
       >
         <p className="max-w-[460px] text-balance text-[17px] leading-[1.4] text-ink md:text-[19px]">{site.intro}</p>
         <div className="flex flex-col gap-4 md:col-start-3">
-          <p className="caps flex items-center gap-2 text-[13px] text-ink-muted">
-            <span className="relative flex size-2" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            {site.lookingFor.status}
-          </p>
-          <p className="max-w-[420px] text-[17px] leading-[1.4] text-ink">{site.lookingFor.text}</p>
           <ArrowLink href={`mailto:${site.email}`}>Get in touch</ArrowLink>
         </div>
       </motion.div>
