@@ -5,6 +5,7 @@ import { FadeIn } from './Reveal'
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const cursor = useCursorLabel()
+  const contain = Boolean(project.coverBackground)
 
   return (
     <FadeIn delay={(index % 2) * 0.08}>
@@ -15,7 +16,10 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
         onPointerLeave={cursor.onPointerLeave}
         onClick={cursor.onPointerLeave}
       >
-        <div className="relative aspect-[698/502] overflow-hidden rounded-[2px] bg-sand">
+        <div
+          className="relative aspect-[698/502] overflow-hidden rounded-[2px] bg-sand"
+          style={contain ? { backgroundColor: project.coverBackground } : undefined}
+        >
           {/* Blurred backdrop revealed on hover */}
           <img
             src={project.cover}
@@ -28,7 +32,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             src={project.cover}
             alt={project.name}
             loading="lazy"
-            className="relative h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[0.52]"
+            className={`relative h-full w-full ${contain ? 'object-contain' : 'object-cover'} transition-transform duration-700 ease-out-expo group-hover:scale-[0.52]`}
           />
         </div>
         <div className="mt-2.5 grid grid-cols-1 gap-y-1 sm:grid-cols-[44.7%_1fr] sm:items-baseline">
