@@ -262,7 +262,6 @@ export const projects: Project[] = [
       ],
     },
     cover: asset('/images/projects/pasadena-safety-plan/cover.jpg'),
-    coverBackground: '#ffffff',
     hero: asset('/images/projects/pasadena-safety-plan/hero.jpg'),
     gallery: [
       {
