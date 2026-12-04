@@ -262,6 +262,7 @@ export const projects: Project[] = [
       ],
     },
     cover: asset('/images/projects/pasadena-safety-plan/cover.jpg'),
+    coverBackground: '#e9e9e9',
     hero: asset('/images/projects/pasadena-safety-plan/hero.jpg'),
     gallery: [
       {
@@ -275,14 +276,14 @@ export const projects: Project[] = [
         src: asset('/images/projects/pasadena-safety-plan/pedestrian-density.jpg'),
         alt: 'Kernel density map of pedestrian crashes in Pasadena, with an inset of the Orange Grove Boulevard hotspot',
         size: 'half',
-        aspect: '2048 / 1583',
+        aspect: '1427 / 1102',
         caption: 'Figure 2a. Pedestrian crash density',
       },
       {
         src: asset('/images/projects/pasadena-safety-plan/bicycle-density.jpg'),
         alt: 'Kernel density map of bicycle crashes in Pasadena, with an inset of the Orange Grove Boulevard hotspot',
         size: 'half',
-        aspect: '2048 / 1583',
+        aspect: '1427 / 1102',
         caption: 'Figure 2b. Bicycle crash density',
       },
       {
